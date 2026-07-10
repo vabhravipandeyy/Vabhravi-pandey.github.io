@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vabhravi Pandey — AI/ML Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --b:#050508;--b2:#0c0c14;--b3:#12121e;
+  --c1:#ff2d78;--c2:#7928ff;--c3:#00f5d4;--c4:#ffe135;
+  --w:#f5f0ff;--w2:rgba(245,240,255,0.55);
+}
+html{scroll-behavior:smooth}
+body{background:var(--b);color:var(--w);font-family:'Space Mono',monospace;overflow-x:hidden}
+canvas#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;z-index:1}
+
+nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem 2.5rem;
+  border-bottom:1px solid rgba(255,45,120,0.2);
+  background:rgba(5,5,8,0.7);
+  backdrop-filter:blur(20px);
+  position:sticky;top:0;z-index:99;
+}
+.logo{
+  font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.15em;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-links{display:flex;gap:1.5rem;list-style:none;font-size:0.72rem;letter-spacing:0.12em}
+.nav-links a{color:var(--w2);transition:color 0.2s}
+.nav-links a:hover{color:var(--c3)}
+
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;
+}
+.hero-label{
+  font-size:0.7rem;letter-spacing:0.25em;color:var(--c3);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.hero-label::before,.hero-label::after{content:'';flex:1;max-width:60px;height:1px;background:var(--c3)}
+.glitch{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,12vw,9rem);
+  line-height:0.95;letter-spacing:0.05em;
+  position:relative;color:var(--w);user-select:none;
+}
+.glitch::before,.glitch::after{
+  content:attr(data-text);position:absolute;top:0;left:0;width:100%;
+}
+.glitch::before{color:var(--c1);animation:glitch1 3s infinite;clip-path:polygon(0 20%,100% 20%,100% 40%,0 40%)}
+.glitch::after{color:var(--c2);animation:glitch2 3s infinite;clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%)}
+@keyframes glitch1{0%,90%,100%{transform:translate(0)}92%{transform:translate(-4px,2px)}94%{transform:translate(4px,-2px)}96%{transform:translate(-2px,3px)}}
+@keyframes glitch2{0%,85%,100%{transform:translate(0)}87%{transform:translate(4px,-3px)}89%{transform:translate(-4px,2px)}91%{transform:translate(3px,-1px)}}
+.hero-sub{
+  font-size:clamp(0.9rem,2vw,1.1rem);color:var(--w2);margin:1.5rem 0 2.5rem;
+  max-width:520px;line-height:1.8;
+}
+.hero-sub span{color:var(--c3);font-style:italic}
+.cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-fire{
+  padding:0.8rem 2rem;border-radius:4px;font-family:'Space Mono',monospace;
+  font-size:0.8rem;font-weight:700;letter-spacing:0.1em;cursor:pointer;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  color:#fff;border:none;display:inline-block;
+  position:relative;overflow:hidden;transition:transform 0.2s;
+}
+.btn-fire:hover{transform:scale(1.04);opacity:0.9}
+.btn-ghost2{
+  padding:0.8rem 2rem;border-radius:4px;font-family:'Space Mono',monospace;
+  font-size:0.8rem;font-weight:700;letter-spacing:0.1em;cursor:pointer;
+  background:transparent;color:var(--c3);
+  border:1px solid var(--c3);transition:all 0.2s;display:inline-block;
+}
+.btn-ghost2:hover{background:var(--c3);color:var(--b)}
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  font-size:0.65rem;letter-spacing:0.2em;color:var(--w2);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+}
+.scroll-track{width:1px;height:50px;background:rgba(255,255,255,0.1);position:relative;overflow:hidden}
+.scroll-fill{width:100%;height:40%;background:var(--c1);animation:scrollfill 1.8s ease-in-out infinite}
+@keyframes scrollfill{0%{transform:translateY(-100%)}100%{transform:translateY(350%)}}
+
+.marquee-wrap{
+  overflow:hidden;border-top:1px solid rgba(255,45,120,0.25);border-bottom:1px solid rgba(255,45,120,0.25);
+  padding:0.9rem 0;background:rgba(121,40,255,0.06);
+}
+.marquee-track{
+  display:flex;gap:2rem;width:max-content;
+  animation:marquee 22s linear infinite;
+}
+.marquee-track span{
+  font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.15em;
+  white-space:nowrap;color:var(--w2);
+}
+.marquee-track span.accent{color:var(--c1)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+#about{padding:7rem 2rem;background:var(--b2)}
+.about-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.sec-eyebrow{font-size:0.65rem;letter-spacing:0.25em;color:var(--c1);margin-bottom:0.75rem}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);
+  line-height:1;letter-spacing:0.05em;margin-bottom:1.5rem;
+}
+.sec-title em{-webkit-text-stroke:1px var(--c2);color:transparent;font-style:normal}
+.about-body{color:var(--w2);font-size:0.88rem;line-height:2;margin-bottom:2rem}
+.skill-cloud{display:flex;flex-wrap:wrap;gap:0.5rem}
+.sk{
+  padding:0.3rem 0.8rem;font-size:0.72rem;letter-spacing:0.08em;
+  border:1px solid rgba(121,40,255,0.4);color:var(--c2);
+  border-radius:3px;transition:all 0.2s;cursor:default;
+}
+.sk:hover{background:var(--c2);color:#fff;border-color:var(--c2)}
+.stats-col{display:flex;flex-direction:column;gap:1.5rem}
+.stat-big{border-left:2px solid var(--c1);padding-left:1.5rem}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:4rem;line-height:1;color:var(--c1)}
+.stat-desc{font-size:0.75rem;color:var(--w2);letter-spacing:0.1em;margin-top:0.25rem}
+
+#experience{padding:7rem 2rem;background:var(--b)}
+.exp-wrap{max-width:800px;margin:0 auto}
+.exp-item{
+  display:grid;grid-template-columns:130px 1fr;gap:2rem;
+  padding:2rem 0;border-bottom:1px solid rgba(255,255,255,0.06);
+  transition:all 0.3s;
+}
+.exp-item:hover{border-bottom-color:var(--c1)}
+.exp-year{
+  font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.08em;
+  color:var(--c1);padding-top:0.2rem;line-height:1.4;
+}
+.exp-role{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.3rem}
+.exp-org{font-size:0.78rem;color:var(--c3);letter-spacing:0.08em;margin-bottom:0.75rem}
+.exp-desc{font-size:0.82rem;color:var(--w2);line-height:1.9}
+.exp-tag{
+  display:inline-block;margin-top:0.75rem;margin-right:0.5rem;padding:0.2rem 0.6rem;
+  font-size:0.65rem;letter-spacing:0.12em;
+  background:rgba(0,245,212,0.08);color:var(--c3);border:1px solid rgba(0,245,212,0.2);
+  border-radius:2px;
+}
+.exp-tag.yellow{border-color:rgba(255,225,53,0.3);color:var(--c4);background:rgba(255,225,53,0.05)}
+
+#projects{padding:7rem 2rem;background:var(--b3)}
+.projects-wrap{max-width:960px;margin:0 auto}
+.proj-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:1px;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.04);
+}
+.proj-card{
+  background:var(--b3);padding:2.5rem 2rem;
+  transition:all 0.35s;position:relative;overflow:hidden;
+}
+.proj-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--c1),transparent);
+  transform:scaleX(0);transition:transform 0.4s;
+}
+.proj-card:hover{background:rgba(121,40,255,0.06)}
+.proj-card:hover::before{transform:scaleX(1)}
+.proj-num{
+  font-family:'Bebas Neue',sans-serif;font-size:3.5rem;
+  color:rgba(255,255,255,0.04);line-height:1;margin-bottom:1rem;
+  position:absolute;top:1rem;right:1.5rem;
+}
+.proj-status-dot{width:6px;height:6px;border-radius:50%;background:var(--c3);display:inline-block;margin-right:0.5rem;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.proj-label{font-size:0.65rem;letter-spacing:0.15em;color:var(--c3);margin-bottom:1rem}
+.proj-name{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;margin-bottom:0.75rem;line-height:1.3}
+.proj-desc{font-size:0.8rem;color:var(--w2);line-height:1.9}
+
+#certifications{padding:7rem 2rem;background:var(--b2)}
+.certs-wrap{max-width:960px;margin:0 auto}
+.cert-group{margin-bottom:2.5rem}
+.cert-group-title{
+  font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.15em;
+  color:var(--c3);margin-bottom:0.75rem;
+}
+.cert-list{display:flex;flex-direction:column}
+.cert-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem 0.5rem;border-bottom:1px solid rgba(255,255,255,0.05);
+  transition:all 0.2s;cursor:default;
+}
+.cert-row:hover{padding-left:1rem;border-bottom-color:var(--c1)}
+.cert-row:hover .cert-name2{color:var(--c1)}
+.cert-name2{font-size:0.9rem;font-weight:700;transition:color 0.2s}
+.cert-issuer{font-size:0.72rem;color:var(--w2);margin-top:0.2rem}
+.cert-date{font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.1em;color:var(--c2);flex-shrink:0;margin-left:2rem}
+
+#contact{
+  padding:8rem 2rem;background:var(--b);
+  text-align:center;position:relative;overflow:hidden;
+}
+.contact-glow{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:400px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(121,40,255,0.12),transparent 70%);
+  pointer-events:none;
+}
+.contact-inner{max-width:580px;margin:0 auto;position:relative}
+.contact-huge{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);
+  letter-spacing:0.05em;line-height:1;margin-bottom:1rem;
+}
+.contact-huge em{color:var(--c1);font-style:normal}
+.contact-sub{color:var(--w2);font-size:0.85rem;line-height:1.9;margin-bottom:3rem}
+.contact-links2{display:flex;flex-direction:column;gap:0.5rem}
+.cl{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 1.5rem;border:1px solid rgba(255,255,255,0.06);
+  border-radius:4px;font-size:0.82rem;transition:all 0.2s;
+}
+.cl:hover{border-color:var(--c1);background:rgba(255,45,120,0.06)}
+.cl-left{display:flex;align-items:center;gap:1rem;text-align:left}
+.cl-icon{font-size:1rem;width:2rem;text-align:center;color:var(--c1);font-weight:700}
+.cl-label{font-size:0.65rem;letter-spacing:0.1em;color:var(--w2);margin-bottom:0.1rem}
+.cl-val{font-weight:700;font-size:0.85rem}
+.cl-arr{color:var(--w2);font-size:0.85rem;transition:transform 0.2s}
+.cl:hover .cl-arr{transform:translateX(4px);color:var(--c1)}
+
+footer{
+  padding:2rem;text-align:center;border-top:1px solid rgba(255,255,255,0.05);
+  font-size:0.7rem;color:var(--w2);letter-spacing:0.1em;background:var(--b);
+}
+footer span{color:var(--c1)}
+
+@media(max-width:700px){
+  nav{padding:1rem 1.25rem}
+  .nav-links{gap:0.9rem;font-size:0.65rem}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .exp-item{grid-template-columns:1fr}
+  .exp-year{margin-bottom:0.25rem}
+  #about,#experience,#projects,#certifications,#contact{padding:5rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="wrap">
+
+<nav>
+  <div class="logo">VP</div>
+  <ul class="nav-links">
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#experience">EXP</a></li>
+    <li><a href="#projects">WORK</a></li>
+    <li><a href="#certifications">CREDS</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-label">AI &amp; ML DEVELOPER &nbsp;&bull;&nbsp; DIT UNIVERSITY &nbsp;&bull;&nbsp; CLASS OF 2027</div>
+  <div class="glitch" data-text="VABHRAVI PANDEY">VABHRAVI PANDEY</div>
+  <p class="hero-sub">
+    Turning <span>data</span> into decisions — from real-world Generative AI internships to certified, hands-on work across data science and applied ML. Python, AI systems &amp; a habit of shipping.
+  </p>
+  <div class="cta-row">
+    <a href="#projects" class="btn-fire">SEE MY WORK &rarr;</a>
+    <a href="#contact" class="btn-ghost2">GET IN TOUCH</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-track"><div class="scroll-fill"></div></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>PYTHON</span><span class="accent">&#9733;</span>
+    <span>GENERATIVE AI</span><span class="accent">&#9733;</span>
+    <span>DATA SCIENCE</span><span class="accent">&#9733;</span>
+    <span>GSTN INTERN</span><span class="accent">&#9733;</span>
+    <span>MACHINE LEARNING</span><span class="accent">&#9733;</span>
+    <span>JAVA</span><span class="accent">&#9733;</span>
+    <span>LINUX</span><span class="accent">&#9733;</span>
+    <span>DATABASE MANAGEMENT</span><span class="accent">&#9733;</span>
+    <span>PYTHON</span><span class="accent">&#9733;</span>
+    <span>GENERATIVE AI</span><span class="accent">&#9733;</span>
+    <span>DATA SCIENCE</span><span class="accent">&#9733;</span>
+    <span>GSTN INTERN</span><span class="accent">&#9733;</span>
+    <span>MACHINE LEARNING</span><span class="accent">&#9733;</span>
+    <span>JAVA</span><span class="accent">&#9733;</span>
+    <span>LINUX</span><span class="accent">&#9733;</span>
+    <span>DATABASE MANAGEMENT</span><span class="accent">&#9733;</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="sec-eyebrow">// ABOUT ME</div>
+      <h2 class="sec-title">THE <em>MIND</em><br>BEHIND<br>THE CODE</h2>
+      <p class="about-body">
+        CS undergraduate at DIT University (2023–2027) with hands-on exposure across data science, machine learning, and Generative AI — earned through internships at GSTN, Prodigy InfoTech, and Pinnacle Labs, and backed by certifications from Oracle, Anthropic, Johns Hopkins University, and Coursera.<br><br>
+        I like turning theory into deployable systems — and I'm building my professional presence to reflect exactly that.
+      </p>
+      <div class="skill-cloud">
+        <span class="sk">PYTHON</span>
+        <span class="sk">GENERATIVE AI</span>
+        <span class="sk">MACHINE LEARNING</span>
+        <span class="sk">DATA ANALYSIS</span>
+        <span class="sk">DSA</span>
+        <span class="sk">DATABASE MGMT</span>
+        <span class="sk">LINUX</span>
+        <span class="sk">JAVA</span>
+      </div>
+    </div>
+    <div class="stats-col">
+      <div class="stat-big">
+        <div class="stat-num">3</div>
+        <div class="stat-desc">INTERNSHIPS — GSTN, PRODIGY INFOTECH, PINNACLE LABS</div>
+      </div>
+      <div class="stat-big" style="border-color:var(--c2)">
+        <div class="stat-num" style="color:var(--c2)">9</div>
+        <div class="stat-desc">CERTIFICATIONS — ORACLE, ANTHROPIC, JHU &amp; MORE</div>
+      </div>
+      <div class="stat-big" style="border-color:var(--c3)">
+        <div class="stat-num" style="color:var(--c3)">4</div>
+        <div class="stat-desc">CORE FOCUS AREAS — AI, ML, DATA SCIENCE, SYSTEMS</div>
+      </div>
+      <div class="stat-big" style="border-color:var(--c4)">
+        <div class="stat-num" style="color:var(--c4)">2027</div>
+        <div class="stat-desc">GRADUATING — STILL BUILDING</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="exp-wrap">
+    <div class="sec-eyebrow">// EXPERIENCE</div>
+    <h2 class="sec-title" style="margin-bottom:2.5rem">WHERE I'VE<br><em>WORKED</em></h2>
+
+    <div class="exp-item">
+      <div class="exp-year">2026</div>
+      <div>
+        <div class="exp-role">Intern</div>
+        <div class="exp-org">GSTN — GOODS AND SERVICES TAX NETWORK</div>
+        <div class="exp-desc">Exposure to enterprise-scale digital infrastructure, collaborating on data and technology workflows within one of India's key government tech bodies.</div>
+        <span class="exp-tag">ENTERPRISE SCALE</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-year">JUN<br>2026</div>
+      <div>
+        <div class="exp-role">Generative AI Intern</div>
+        <div class="exp-org">PRODIGY INFOTECH</div>
+        <div class="exp-desc">Worked hands-on with generative AI models and applications, managing implementation and version control across the internship project lifecycle.</div>
+        <span class="exp-tag">GENERATIVE AI</span>
+      </div>
+    </div>
+
+    <div class="exp-item" style="border-bottom:none">
+      <div class="exp-year">2026</div>
+      <div>
+        <div class="exp-role">Artificial Intelligence Intern</div>
+        <div class="exp-org">PINNACLE LABS PVT. LTD.</div>
+        <div class="exp-desc">Contributed to AI systems development, gaining practical experience with applied AI engineering workflows.</div>
+        <span class="exp-tag">AI SYSTEMS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="projects-wrap">
+    <div class="sec-eyebrow">// PROJECTS</div>
+    <h2 class="sec-title" style="margin-bottom:2.5rem">THINGS I'M<br><em>BUILDING</em></h2>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-num">01</div>
+        <div class="proj-label" style="color:var(--c2)">PYTHON</div>
+        <div class="proj-name">AI Resume Parser</div>
+        <div class="proj-desc">An end-to-end automated recruitment tool using NLP to extract and understand resume content from PDFs, identifying key candidate details automatically.</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">02</div>
+        <div class="proj-label" style="color:var(--c2)">PYTHON</div>
+        <div class="proj-name">Maze Solver</div>
+        <div class="proj-desc">A pathfinding engine that solves mazes using the A* search algorithm — built to explore heuristic-based graph traversal in Python.</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">03</div>
+        <div class="proj-label" style="color:var(--c2)">GENERATIVE AI</div>
+        <div class="proj-name">PRODIGY_GA-03: Markov Text Generator</div>
+        <div class="proj-desc">A pure-Python Markov Chain text generator that trains a statistical language model on any text corpus and predicts the next word or character to generate new text.</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">04</div>
+        <div class="proj-label" style="color:var(--c2)">PYTHON</div>
+        <div class="proj-name">Gesture Notebook AI</div>
+        <div class="proj-desc">A gesture-controlled AI notebook that lets you write using finger tracking and erase with a closed fist — no stylus or touchscreen required.</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">05</div>
+        <div class="proj-label" style="color:var(--c2)">FULL-STACK</div>
+        <div class="proj-name">Clinic Appointment System</div>
+        <div class="proj-desc">A scheduling application for managing clinic appointments end to end — from booking through to record-keeping.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="certs-wrap">
+    <div class="sec-eyebrow">// CREDENTIALS</div>
+    <h2 class="sec-title" style="margin-bottom:2.5rem">PROOF OF<br><em>WORK</em></h2>
+
+    <div class="cert-group">
+      <div class="cert-group-title">ARTIFICIAL INTELLIGENCE &amp; GENERATIVE AI</div>
+      <div class="cert-list">
+        <div class="cert-row">
+          <div><div class="cert-name2">AI Agent Studio for Fusion Application Foundation &amp; OCI AI Foundations</div><div class="cert-issuer">Oracle</div></div>
+        </div>
+        <div class="cert-row">
+          <div><div class="cert-name2">Building with Claude API</div><div class="cert-issuer">Anthropic</div></div>
+        </div>
+        <div class="cert-row">
+          <div><div class="cert-name2">AI Fluency: Framework and Foundation</div><div class="cert-issuer">Anthropic</div></div>
+        </div>
+        <div class="cert-row" style="border-bottom:none">
+          <div><div class="cert-name2">Generative AI Internship</div><div class="cert-issuer">Prodigy InfoTech</div></div>
+          <div class="cert-date">JUN 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-group">
+      <div class="cert-group-title">DATA SCIENCE &amp; ANALYSIS</div>
+      <div class="cert-list">
+        <div class="cert-row">
+          <div><div class="cert-name2">Data Analysis</div><div class="cert-issuer">The Johns Hopkins University</div></div>
+        </div>
+        <div class="cert-row" style="border-bottom:none">
+          <div><div class="cert-name2">Executive Data Science</div><div class="cert-issuer">The Johns Hopkins University</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-group">
+      <div class="cert-group-title">PROGRAMMING &amp; SYSTEMS</div>
+      <div class="cert-list">
+        <div class="cert-row">
+          <div><div class="cert-name2">Linux Fundamentals</div><div class="cert-issuer">Coursera</div></div>
+        </div>
+        <div class="cert-row">
+          <div><div class="cert-name2">Database Management Essentials</div><div class="cert-issuer">Coursera</div></div>
+        </div>
+        <div class="cert-row" style="border-bottom:none">
+          <div><div class="cert-name2">Java Assessment Certification</div><div class="cert-issuer">LearnTube (by CareerNinja)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-glow"></div>
+  <div class="contact-inner">
+    <div class="sec-eyebrow" style="margin-bottom:0.75rem">// LET'S TALK</div>
+    <div class="contact-huge">LET'S BUILD<br>SOMETHING <em>GREAT</em></div>
+    <p class="contact-sub">Open to internships, collaborations, and conversations about AI and data. If you're building something interesting — I want in.</p>
+    <div class="contact-links2">
+      <a href="mailto:vabhravipandeyy@gmail.com" class="cl">
+        <div class="cl-left">
+          <span class="cl-icon">@</span>
+          <div><div class="cl-label">EMAIL</div><div class="cl-val">vabhravipandeyy@gmail.com</div></div>
+        </div>
+        <span class="cl-arr">&rarr;</span>
+      </a>
+      <a href="https://www.linkedin.com/in/vabhravi-pandey-7312a2289/" target="_blank" rel="noopener" class="cl">
+        <div class="cl-left">
+          <span class="cl-icon">in</span>
+          <div><div class="cl-label">LINKEDIN</div><div class="cl-val">vabhravi-pandey</div></div>
+        </div>
+        <span class="cl-arr">&rarr;</span>
+      </a>
+      <a href="https://github.com/vabhravipandeyy" target="_blank" rel="noopener" class="cl">
+        <div class="cl-left">
+          <span class="cl-icon">&lt;/&gt;</span>
+          <div><div class="cl-label">GITHUB</div><div class="cl-val">vabhravipandeyy</div></div>
+        </div>
+        <span class="cl-arr">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  VABHRAVI PANDEY &nbsp;&middot;&nbsp; DIT UNIVERSITY &nbsp;&middot;&nbsp; B.TECH CSE &nbsp;&middot;&nbsp; <span>2023–2027</span>
+</footer>
+
+</div>
+
+<script>
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+let W, H, stars = [], particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 200; i++) {
+    stars.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.3,
+      a: Math.random() * Math.PI * 2,
+      speed: 0.002 + Math.random() * 0.005
+    });
+  }
+}
+
+function initParticles() {
+  particles = [];
+  const colors = ['#ff2d78','#7928ff','#00f5d4','#ffe135'];
+  for (let i = 0; i < 50; i++) {
+    particles.push({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      r: 0.5 + Math.random() * 2.5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      a: 0.2 + Math.random() * 0.5
+    });
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  stars.forEach(s => {
+    s.a += s.speed;
+    const alpha = 0.15 + 0.55 * Math.abs(Math.sin(s.a));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(210,200,255,${alpha})`;
+    ctx.fill();
+  });
+
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = W;
+    if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H;
+    if (p.y > H) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.a * 0.5;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  });
+
+  requestAnimationFrame(draw);
+}
+
+resize();
+initStars();
+initParticles();
+draw();
+window.addEventListener('resize', () => { resize(); initStars(); initParticles(); });
+</script>
+</body>
+</html>
